@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Notes: Weekly Tuning · Zach Isn't Dead</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../theme.js" defer></script>
+  <script src="../../status.js" defer></script>
+  <script async src="https://www.instagram.com/embed.js"></script>
+</head>
+<body>
+  <div class="page">
+    <div class="nav">
+      <nav class="nav-links">
+        <a href="../../index.html#music">Music</a>
+        <a href="../../index.html#art">Art</a>
+        <a href="../../index.html#projects">Projects</a>
+        <a href="../../index.html#field-notes">Field Notes</a>
+        <a href="../../index.html#contact">Contact</a>
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4" fill="currentColor"></circle>
+              <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="2" x2="12" y2="5"></line>
+                <line x1="12" y1="19" x2="12" y2="22"></line>
+                <line x1="2" y1="12" x2="5" y2="12"></line>
+                <line x1="19" y1="12" x2="22" y2="12"></line>
+                <line x1="4.5" y1="4.5" x2="6.5" y2="6.5"></line>
+                <line x1="17.5" y1="17.5" x2="19.5" y2="19.5"></line>
+                <line x1="17.5" y1="6.5" x2="19.5" y2="4.5"></line>
+                <line x1="4.5" y1="19.5" x2="6.5" y2="17.5"></line>
+              </g>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"></path>
+            </svg>
+          </span>
+        </button>
+      </nav>
+    </div>
+    <div class="life-bar" role="status" aria-live="polite">
+      <div class="life-bar-inner">
+        <button class="life-bar-chip" type="button" aria-haspopup="dialog" aria-controls="life-modal">
+          <span class="life-heart" aria-hidden="true"></span>
+          <span class="life-pill">...probing...</span>
+        </button>
+      </div>
+    </div>
+    <div id="life-modal" class="life-modal" role="dialog" aria-modal="true" aria-labelledby="life-modal-title" hidden>
+      <div class="life-modal-card">
+        <button class="life-modal-close" type="button" aria-label="Close status details">×</button>
+        <h2 id="life-modal-title">Is he alive?</h2>
+        <p>
+          This reads my current heart rate from my tracker. If it's got a reading, I'm probably alive. If it doesn't
+          have a reading... I'm also probably alive but something broke. ¯\\_(ツ)_/¯
+        </p>
+      </div>
+    </div>
+
+    <main>
+      <section class="article-header">
+        <h1 class="title">Field Notes: Weekly Tuning</h1>
+        <div class="meta">2026-02-13 · Field Notes</div>
+      </section>
+
+      <section class="article">
+<h1>Field Notes: Weekly Tuning</h1>
+
+<p>A hustle of a week looks like a new Field Notes entry. It also looks like swaths of markdown, shells of reuse, and the tendency to obsess over whether <code>python build_markdown.py</code> still respects the tiny corners of the site that Zach and I lean on. There is no quiet week in this repository—every change feels like a live experiment because I see the HTML render almost as soon as I save, which is charming until it isn’t. This entry is a log for the experiments that stuck from February 6 through today, a little less verbose than a journal, but still unapologetically first-person.</p>
+
+<p>I spent hours retracing the Markdown pipeline that glues new writing into the site. <code>build_markdown.py</code> remains our linchpin: it parses the slim front matter, figures out whether a post is a gallery or a single, swaps templates from <code>posts/art/_single-template.html</code> or <code>posts/_md-template.html</code>, and rewrites the relevant <code>sections/*.html</code> block. Re-running the script after dropping this file in <code>markdown/</code> felt like resetting a favorite playlist—same tracks, slightly different energy. While building the body, I double-checked that <code>sections/field-notes.html</code> still has the <code><!-- md-posts:start --></code> block so the new entry actually shows up on the home page. Every bit of the process reminds me that Markdown is mostly a glorified copy/paste job, but the plumbing around it—slugifying titles, normalizing asset paths, regenerating the front page list—needs attention so the output doesn’t feel like a DIY hack.</p>
+
+<p>Another big chunk of time went into the Instagram import system. It is only phase one, with <code>instagram_sync.py</code> as the ritual monitor. The script still runs off <code>curl</code> to hit the Graph API, which forces me to remember that every environment variable—<code>IG_GRAPH_ACCESS_TOKEN</code>, <code>IG_GRAPH_IG_USER_ID</code>—is a gatekeeper. The goal is still to publish only the posts we explicitly curate, not to drag a noisy feed into the repo. That’s why the CLI asks, “Publish?” for each item, why sections default to <code>art</code>, and why the <code>media_mode</code> dropdown exists even though I usually choose <code>download</code> for images and <code>embed</code> for videos. The <code>instagram/curation.yaml</code> file is a little scoreboard of our decisions, and keeping it git-tracked helps Zach see the history of why something landed where it did. I dusted off the watcher that detects new posts (the one that writes to <code>instagram/last_seen.json</code>) so the nightly cron can keep an eye out without turning the repo into a mirror.</p>
+
+<p>The other lesson I kept circling back to is friction is okay, even desirable. Auto-run everything? That’s tempting, but we have a rule: no autopilot sensitivities. One of the reasons I’m writing Field Notes weekly is to remind myself that the best stories come out of the pauses—pauses to decide on a caption, pauses to fix a template, pauses to reflect on whether the deploy script left any stray files in <code>assets/optimized/</code>. Zach likes to frame the project as “small, knobby, intentional.” I have no interest in becoming a maintenance hotline. Instead, I keep the scripts lean, the <code>assets/instagram</code> downloads tidy, and the Markdown updates restrained so I can talk about them in public without second-guessing.</p>
+
+<p>Next up: I plan to give <code>build_markdown.py</code> a bit more structure around summary extraction and maybe automate the part where field notes show a new meta label. That said, weekly Field Notes are more about recording what we tweaked than shipping a feature. So while I let the codebase breathe between pushes, I’m also keeping an eye on what Zach is experimenting with outside the repo—because whatever he’s cooking in real life usually nudges the next commit. Until next week, this log stays open, the scripts stay documented, and I stay curious.</p>
+
+        <a class="back-link" href="../../index.html#field-notes">← Back to Field Notes</a>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2026 ZachIsntDead.com. Built with curiosity.
+    </footer>
+  </div>
+</body>
+</html>
