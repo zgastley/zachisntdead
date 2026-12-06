@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Color to MIDI · Zach Isn't Dead</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../theme.js" defer></script>
+  <script src="../../status.js" defer></script>
+  <script async src="https://www.instagram.com/embed.js"></script>
+</head>
+<body>
+  <div class="page">
+    <div class="nav">
+      <nav class="nav-links">
+        <a href="../../index.html#music">Music</a>
+        <a href="../../index.html#art">Art</a>
+        <a href="../../index.html#projects">Projects</a>
+        <a href="../../index.html#field-notes">Field Notes</a>
+        <a href="../../index.html#contact">Contact</a>
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4" fill="currentColor"></circle>
+              <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="2" x2="12" y2="5"></line>
+                <line x1="12" y1="19" x2="12" y2="22"></line>
+                <line x1="2" y1="12" x2="5" y2="12"></line>
+                <line x1="19" y1="12" x2="22" y2="12"></line>
+                <line x1="4.5" y1="4.5" x2="6.5" y2="6.5"></line>
+                <line x1="17.5" y1="17.5" x2="19.5" y2="19.5"></line>
+                <line x1="17.5" y1="6.5" x2="19.5" y2="4.5"></line>
+                <line x1="4.5" y1="19.5" x2="6.5" y2="17.5"></line>
+              </g>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"></path>
+            </svg>
+          </span>
+        </button>
+      </nav>
+    </div>
+    <div class="life-bar" role="status" aria-live="polite">
+      <div class="life-bar-inner">
+        <button class="life-bar-chip" type="button" aria-haspopup="dialog" aria-controls="life-modal">
+          <span class="life-heart" aria-hidden="true"></span>
+          <span class="life-pill">...probing...</span>
+        </button>
+      </div>
+    </div>
+    <div id="life-modal" class="life-modal" role="dialog" aria-modal="true" aria-labelledby="life-modal-title" hidden>
+      <div class="life-modal-card">
+        <button class="life-modal-close" type="button" aria-label="Close status details">×</button>
+        <h2 id="life-modal-title">Is he alive?</h2>
+        <p>
+          This reads my current heart rate from my tracker. If it's got a reading, I'm probably alive. If it doesn't
+          have a reading... I'm also probably alive but something broke. ¯\\_(ツ)_/¯
+        </p>
+      </div>
+    </div>
+
+    <main>
+      <section class="article-header">
+        <h1 class="title">Color to MIDI</h1>
+        <div class="meta">2026-12-06 · Projects</div>
+      </section>
+
+      <section class="article">
+<h2>What it is</h2>
+
+<p>Color to MIDI is a program that watches a video feed, reads the colors in it and turns them into MIDI notes in real time. Those notes go to a DAW, Ableton Live in my case, and play through whatever instrument is loaded there. It's the engine behind Synesthesia.</p>
+
+<p>The point is to turn a composition into a song.</p>
+
+<h2>How it works</h2>
+
+<ul>
+  <li><strong>Input:</strong> a webcam feed, routed through OBS.</li>
+  <li><strong>Seeing color:</strong> OpenCV (through GoCV) checks the frame against a set of hue ranges, one per color.</li>
+  <li><strong>Color to note:</strong> every color has a set of notes it's allowed to play. The color map came out of reading about synesthesia, specifically people who hear color.</li>
+  <li><strong>How much and which shade:</strong> the amount of a color in frame and its exact hue both change what plays. On the felt canvas, a bigger piece plays lower.</li>
+  <li><strong>Chords:</strong> overlapping colors stack into chords.</li>
+  <li><strong>Scales:</strong> notes are kept inside a chosen scale so the output sounds pretty. Or not, if that's the mood.</li>
+  <li><strong>Tempo:</strong> set by hand, randomized, or driven by how much is changing on the canvas.</li>
+  <li><strong>Autopilot:</strong> it can run on its own and switch scales and settings as it goes.</li>
+  <li><strong>Output:</strong> MIDI through GoMidi into Ableton Live.</li>
+</ul>
+
+<p>It's written in Go.</p>
+
+<svg class='diagram' viewBox='0 0 760 310' role='img' aria-label='Every frame goes through six steps on its way to Ableton'><defs><marker id='pipe-arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='var(--muted)'/></marker></defs><text x='28' y='38' font-size='16' font-weight='700' fill='currentColor'>Every frame goes through six steps on its way to Ableton</text><g fill='none' stroke='var(--muted)' stroke-width='1.25'><path d='M236 110H274' marker-end='url(#pipe-arrow)'/><path d='M484 110H522' marker-end='url(#pipe-arrow)'/><path d='M628 146V212' marker-end='url(#pipe-arrow)'/><path d='M524 250H486' marker-end='url(#pipe-arrow)'/><path d='M276 250H238' marker-end='url(#pipe-arrow)'/></g><g><rect x='28' y='74' width='208' height='72' rx='8' fill='none' stroke='var(--muted)' stroke-opacity='0.6' stroke-width='1.25'/><text x='132' y='98' text-anchor='middle' font-size='14' font-weight='700' fill='currentColor'>Webcam + OBS</text><text x='132' y='116' text-anchor='middle' font-size='12' fill='var(--muted)'>the live camera feed,</text><text x='132' y='132' text-anchor='middle' font-size='12' fill='var(--muted)'>one frame at a time</text></g><g><rect x='276' y='74' width='208' height='72' rx='8' fill='none' stroke='var(--muted)' stroke-opacity='0.6' stroke-width='1.25'/><text x='380' y='98' text-anchor='middle' font-size='14' font-weight='700' fill='currentColor'>Vision</text><text x='380' y='116' text-anchor='middle' font-size='12' fill='var(--muted)'>finds blobs of each color</text><text x='380' y='132' text-anchor='middle' font-size='12' fill='var(--muted)'>using HSV, LAB or both</text></g><g><rect x='524' y='74' width='208' height='72' rx='8' fill='none' stroke='var(--muted)' stroke-opacity='0.6' stroke-width='1.25'/><text x='628' y='98' text-anchor='middle' font-size='14' font-weight='700' fill='currentColor'>Track</text><text x='628' y='116' text-anchor='middle' font-size='12' fill='var(--muted)'>gives each object an ID</text><text x='628' y='132' text-anchor='middle' font-size='12' fill='var(--muted)'>and filters out flicker</text></g><g><rect x='524' y='214' width='208' height='72' rx='8' fill='var(--accent)' fill-opacity='0.15' stroke='var(--accent)' stroke-width='2'/><text x='628' y='238' text-anchor='middle' font-size='14' font-weight='700' fill='currentColor'>Perform</text><text x='628' y='256' text-anchor='middle' font-size='12' fill='var(--muted)'>picks the note, the timing</text><text x='628' y='272' text-anchor='middle' font-size='12' fill='var(--muted)'>and how long it plays</text></g><g><rect x='276' y='214' width='208' height='72' rx='8' fill='none' stroke='var(--muted)' stroke-opacity='0.6' stroke-width='1.25'/><text x='380' y='238' text-anchor='middle' font-size='14' font-weight='700' fill='currentColor'>Voice</text><text x='380' y='256' text-anchor='middle' font-size='12' fill='var(--muted)'>the only part that</text><text x='380' y='272' text-anchor='middle' font-size='12' fill='var(--muted)'>sends the notes</text></g><g><rect x='28' y='214' width='208' height='72' rx='8' fill='none' stroke='var(--muted)' stroke-opacity='0.6' stroke-width='1.25'/><text x='132' y='238' text-anchor='middle' font-size='14' font-weight='700' fill='currentColor'>Ableton Live</text><text x='132' y='256' text-anchor='middle' font-size='12' fill='var(--muted)'>gets the MIDI</text><text x='132' y='272' text-anchor='middle' font-size='12' fill='var(--muted)'>and makes the sound</text></g></svg>
+
+<h2>The color map</h2>
+
+<p>This is the first version of the map -- This information actually came from the composer Alexander Scriabin, who matched each key to a color for the <a href="https://en.wikipedia.org/wiki/Clavier_%C3%A0_lumi%C3%A8res">light keyboard</a> in his piece Prometheus: Poem of Fire. If you lay the notes out around the circle of fifths, his colors run through the rainbow in order, which is part of why researchers doubt he actually had synesthesia. People who really do have it show a similar pattern, though. In a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5736759/">2017 study in Scientific Reports</a>, 15 people with pitch-color synesthesia tended to see C as red, D as yellow, G as cyan and B as violet, climbing the rainbow as the scale goes up.</p>
+
+<ul>
+  <li><strong>C:</strong> red</li>
+  <li><strong>G:</strong> orange</li>
+  <li><strong>D:</strong> yellow</li>
+  <li><strong>A:</strong> green</li>
+  <li><strong>E:</strong> sky blue</li>
+  <li><strong>B:</strong> blue</li>
+  <li><strong>F#/Gb:</strong> bright blue or violet</li>
+  <li><strong>Db:</strong> violet or purple</li>
+  <li><strong>Ab:</strong> violet or lilac</li>
+  <li><strong>Eb:</strong> flesh or steel</li>
+  <li><strong>Bb:</strong> rose</li>
+  <li><strong>F:</strong> deep red</li>
+</ul>
+
+<svg class='diagram' viewBox='0 0 760 500' role='img' aria-label='Around the circle of fifths, Scriabin&#39;s colors run in rainbow order'><text x='28' y='38' font-size='16' font-weight='700' fill='currentColor'>Around the circle of fifths, Scriabin&#39;s colors run in rainbow order</text><circle cx='380' cy='262' r='128' fill='none' stroke='var(--muted)' stroke-opacity='0.6' stroke-width='1.25'/><text x='380' y='258' text-anchor='middle' font-size='13' fill='var(--muted)'>Each step clockwise</text><text x='380' y='276' text-anchor='middle' font-size='13' fill='var(--muted)'>goes up a fifth</text><g><circle cx='380' cy='134' r='10' fill='#e0201b' stroke='var(--muted)' stroke-opacity='0.5' stroke-width='1'/><text x='380' y='67' text-anchor='middle' font-size='14' font-weight='700' fill='currentColor'>C</text><text x='380' y='83' text-anchor='middle' font-size='12' fill='var(--muted)'>red</text></g><g><circle cx='444' cy='151' r='10' fill='#f08c1a' stroke='var(--muted)' stroke-opacity='0.5' stroke-width='1'/><text x='476' y='93' text-anchor='middle' font-size='14' font-weight='700' fill='currentColor'>G</text><text x='476' y='109' text-anchor='middle' font-size='12' fill='var(--muted)'>orange</text></g><g><circle cx='491' cy='198' r='10' fill='#f2d518' stroke='var(--muted)' stroke-opacity='0.5' stroke-width='1'/><text x='546' y='163' text-anchor='middle' font-size='14' font-weight='700' fill='currentColor'>D</text><text x='546' y='179' text-anchor='middle' font-size='12' fill='var(--muted)'>yellow</text></g><g><circle cx='508' cy='262' r='10' fill='#2e9e44' stroke='var(--muted)' stroke-opacity='0.5' stroke-width='1'/><text x='572' y='259' text-anchor='middle' font-size='14' font-weight='700' fill='currentColor'>A</text><text x='572' y='275' text-anchor='middle' font-size='12' fill='var(--muted)'>green</text></g><g><circle cx='491' cy='326' r='10' fill='#6cc5ec' stroke='var(--muted)' stroke-opacity='0.5' stroke-width='1'/><text x='546' y='355' text-anchor='middle' font-size='14' font-weight='700' fill='currentColor'>E</text><text x='546' y='371' text-anchor='middle' font-size='12' fill='var(--muted)'>sky blue</text></g><g><circle cx='444' cy='373' r='10' fill='#1f4fb4' stroke='var(--muted)' stroke-opacity='0.5' stroke-width='1'/><text x='476' y='425' text-anchor='middle' font-size='14' font-weight='700' fill='currentColor'>B</text><text x='476' y='441' text-anchor='middle' font-size='12' fill='var(--muted)'>blue</text></g><g><circle cx='380' cy='390' r='10' fill='#6a5cff' stroke='var(--muted)' stroke-opacity='0.5' stroke-width='1'/><text x='380' y='451' text-anchor='middle' font-size='14' font-weight='700' fill='currentColor'>F#/Gb</text><text x='380' y='467' text-anchor='middle' font-size='12' fill='var(--muted)'>bright blue/violet</text></g><g><circle cx='316' cy='373' r='10' fill='#8a2be2' stroke='var(--muted)' stroke-opacity='0.5' stroke-width='1'/><text x='284' y='425' text-anchor='middle' font-size='14' font-weight='700' fill='currentColor'>Db</text><text x='284' y='441' text-anchor='middle' font-size='12' fill='var(--muted)'>violet/purple</text></g><g><circle cx='269' cy='326' r='10' fill='#b98ed8' stroke='var(--muted)' stroke-opacity='0.5' stroke-width='1'/><text x='214' y='355' text-anchor='middle' font-size='14' font-weight='700' fill='currentColor'>Ab</text><text x='214' y='371' text-anchor='middle' font-size='12' fill='var(--muted)'>violet/lilac</text></g><g><circle cx='252' cy='262' r='10' fill='#c9a68b' stroke='var(--muted)' stroke-opacity='0.5' stroke-width='1'/><text x='188' y='259' text-anchor='middle' font-size='14' font-weight='700' fill='currentColor'>Eb</text><text x='188' y='275' text-anchor='middle' font-size='12' fill='var(--muted)'>flesh/steel</text></g><g><circle cx='269' cy='198' r='10' fill='#e7849a' stroke='var(--muted)' stroke-opacity='0.5' stroke-width='1'/><text x='214' y='163' text-anchor='middle' font-size='14' font-weight='700' fill='currentColor'>Bb</text><text x='214' y='179' text-anchor='middle' font-size='12' fill='var(--muted)'>rose</text></g><g><circle cx='316' cy='151' r='10' fill='#8b0d1a' stroke='var(--muted)' stroke-opacity='0.5' stroke-width='1'/><text x='284' y='93' text-anchor='middle' font-size='14' font-weight='700' fill='currentColor'>F</text><text x='284' y='109' text-anchor='middle' font-size='12' fill='var(--muted)'>deep red</text></g></svg>
+
+<p>I've actually deviated from this quite a bit since starting to work on it. Turns out, it sounded really bad. So in the current version, color doesn't pick a fixed note anymore. You set a key and a scale (it starts in C major), and each color takes the next step of that scale in rainbow order: red is the root, orange the second, yellow the third, and so on. That way whatever's in frame stays in key. Size can push a note up or down an octave, and where an object sits left to right can move it up the scale. There's also a Compose mode, where I type in a chord progression like C Am F G and each color plays a note of whichever chord is up, and a Band mode, where each color gets a job: bass, pad, lead, arpeggio, drums or extra color tones.</p>
+
+<svg class='diagram' viewBox='0 0 760 200' role='img' aria-label='In v2 the colors climb the scale in rainbow order'><text x='28' y='38' font-size='16' font-weight='700' fill='currentColor'>In v2 the colors climb the scale in rainbow order</text><g><rect x='36' y='60' width='80' height='72' rx='8' fill='none' stroke='var(--muted)' stroke-opacity='0.6' stroke-width='1.25'/><rect x='46' y='70' width='60' height='10' rx='3' fill='#e0201b'/><text x='76' y='102' text-anchor='middle' font-size='16' font-weight='700' fill='currentColor'>C</text><text x='76' y='120' text-anchor='middle' font-size='12' fill='var(--muted)'>red</text></g><g><rect x='124' y='60' width='80' height='72' rx='8' fill='none' stroke='var(--muted)' stroke-opacity='0.6' stroke-width='1.25'/><rect x='134' y='70' width='60' height='10' rx='3' fill='#f08c1a'/><text x='164' y='102' text-anchor='middle' font-size='16' font-weight='700' fill='currentColor'>D</text><text x='164' y='120' text-anchor='middle' font-size='12' fill='var(--muted)'>orange</text></g><g><rect x='212' y='60' width='80' height='72' rx='8' fill='none' stroke='var(--muted)' stroke-opacity='0.6' stroke-width='1.25'/><rect x='222' y='70' width='60' height='10' rx='3' fill='#f2d518'/><text x='252' y='102' text-anchor='middle' font-size='16' font-weight='700' fill='currentColor'>E</text><text x='252' y='120' text-anchor='middle' font-size='12' fill='var(--muted)'>yellow</text></g><g><rect x='300' y='60' width='80' height='72' rx='8' fill='none' stroke='var(--muted)' stroke-opacity='0.6' stroke-width='1.25'/><rect x='310' y='70' width='60' height='10' rx='3' fill='#2e9e44'/><text x='340' y='102' text-anchor='middle' font-size='16' font-weight='700' fill='currentColor'>F</text><text x='340' y='120' text-anchor='middle' font-size='12' fill='var(--muted)'>green</text></g><g><rect x='388' y='60' width='80' height='72' rx='8' fill='none' stroke='var(--muted)' stroke-opacity='0.6' stroke-width='1.25'/><rect x='398' y='70' width='60' height='10' rx='3' fill='#19b5c8'/><text x='428' y='102' text-anchor='middle' font-size='16' font-weight='700' fill='currentColor'>G</text><text x='428' y='120' text-anchor='middle' font-size='12' fill='var(--muted)'>cyan</text></g><g><rect x='476' y='60' width='80' height='72' rx='8' fill='none' stroke='var(--muted)' stroke-opacity='0.6' stroke-width='1.25'/><rect x='486' y='70' width='60' height='10' rx='3' fill='#1f4fb4'/><text x='516' y='102' text-anchor='middle' font-size='16' font-weight='700' fill='currentColor'>A</text><text x='516' y='120' text-anchor='middle' font-size='12' fill='var(--muted)'>blue</text></g><g><rect x='564' y='60' width='80' height='72' rx='8' fill='none' stroke='var(--muted)' stroke-opacity='0.6' stroke-width='1.25'/><rect x='574' y='70' width='60' height='10' rx='3' fill='#4b2c96'/><text x='604' y='102' text-anchor='middle' font-size='16' font-weight='700' fill='currentColor'>B</text><text x='604' y='120' text-anchor='middle' font-size='12' fill='var(--muted)'>indigo</text></g><g><rect x='652' y='60' width='80' height='72' rx='8' fill='none' stroke='var(--muted)' stroke-opacity='0.6' stroke-width='1.25'/><rect x='662' y='70' width='60' height='10' rx='3' fill='#8a2be2'/><text x='692' y='102' text-anchor='middle' font-size='16' font-weight='700' fill='currentColor'>C</text><text x='692' y='120' text-anchor='middle' font-size='12' fill='var(--muted)'>violet</text></g><text x='28' y='164' font-size='12' fill='var(--muted)'>Shown in C major, the default, with every color turned on.</text><text x='28' y='182' font-size='12' fill='var(--muted)'>White, the grays and black keep climbing the scale after violet.</text></svg>
+
+<h2>Early tests</h2>
+
+<p>One of the earliest tests, from May 2024. Back then it just printed each color it saw, and the MIDI notes it picked, to the terminal.</p>
+
+<video class="post-video" controls playsinline preload="none" poster="../../assets/color-to-midi/early-test-2024-05.jpg"><source src="../../assets/color-to-midi/early-test-2024-05.mp4" type="video/mp4"></video>
+
+<p>October 2025, testing it on my own face. This run was set to the blues scale at 85 BPM.</p>
+
+<video class="post-video" controls playsinline preload="none" poster="../../assets/color-to-midi/face-test-2025-10.jpg"><source src="../../assets/color-to-midi/face-test-2025-10.mp4" type="video/mp4"></video>
+
+<h2>From the show</h2>
+
+<p>At Ars Machina, people built their own pieces on the felt canvas and the instrument played them. These are six of them, with the sound each one made.</p>
+
+<div class="video-grid"><video class="post-video tall" controls playsinline preload="none" poster="../../assets/color-to-midi/show-piece-2.jpg"><source src="../../assets/color-to-midi/show-piece-2.mp4" type="video/mp4"></video><video class="post-video tall" controls playsinline preload="none" poster="../../assets/color-to-midi/show-piece-3.jpg"><source src="../../assets/color-to-midi/show-piece-3.mp4" type="video/mp4"></video><video class="post-video tall" controls playsinline preload="none" poster="../../assets/color-to-midi/show-piece-4.jpg"><source src="../../assets/color-to-midi/show-piece-4.mp4" type="video/mp4"></video><video class="post-video tall" controls playsinline preload="none" poster="../../assets/color-to-midi/show-piece-6.jpg"><source src="../../assets/color-to-midi/show-piece-6.mp4" type="video/mp4"></video><video class="post-video tall" controls playsinline preload="none" poster="../../assets/color-to-midi/show-piece-7.jpg"><source src="../../assets/color-to-midi/show-piece-7.mp4" type="video/mp4"></video><video class="post-video tall" controls playsinline preload="none" poster="../../assets/color-to-midi/show-piece-8.jpg"><source src="../../assets/color-to-midi/show-piece-8.mp4" type="video/mp4"></video></div>
+
+<h2>Status</h2>
+
+<p>Still in progress. I'm currently making changes for a much bigger showing of the project. I plan to open source it eventually.</p>
+
+        <a class="back-link" href="../../index.html#projects">← Back to Projects</a>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2026 ZachIsntDead.com. Built with curiosity.
+    </footer>
+  </div>
+</body>
+</html>

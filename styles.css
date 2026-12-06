@@ -580,6 +580,33 @@
       display: block;
     }
 
+    .diagram {
+      width: 100%;
+      height: auto;
+      display: block;
+      color: var(--ink);
+      font-family: inherit;
+    }
+
+    .post-video {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--outline);
+      background: #000;
+      display: block;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    .post-video.tall {
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+    }
+
     .post-hero {
       width: 100%;
       height: clamp(180px, 35vh, 420px);

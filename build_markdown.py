@@ -310,8 +310,8 @@ def build_gallery_html(fm: FrontMatter, images: list[tuple[str, str]]) -> str:
 def build_single_html(fm: FrontMatter, images: list[tuple[str, str]]) -> str:
     section_label = fm.section.replace("-", " ").title()
 
-    # For non-art sections, use a simpler template with no required hero/media.
-    if fm.section != "art":
+    # For non-art sections, and text-only art posts, use a simpler template with no required hero/media.
+    if fm.section != "art" or fm.type == "text":
         html = GENERIC_TEMPLATE
         html = html.replace("Post Title · Zach Isn't Dead", f"{fm.title} · Zach Isn't Dead")
         html = html.replace("Post Title", fm.title)
