@@ -191,8 +191,8 @@ def cmd_curate(args: argparse.Namespace) -> None:
 
         section = default_section
         if publish:
-            sec = input("   Section (art/music/projects/field-notes) [art]: ").strip().lower() or default_section
-            if sec not in {"art", "music", "projects", "field-notes"}:
+            sec = input("   Section (art/music/projects) [art]: ").strip().lower() or default_section
+            if sec not in {"art", "music", "projects"}:
                 print("   (invalid section; using art)")
                 sec = "art"
             section = sec
@@ -233,7 +233,7 @@ def markdown_front_matter(*, title: str, date: str, section: str, summary: str) 
             f"date: {date}",
             f"section: {section}",
             "type: single",
-            "label: Field Notes" if section == "field-notes" else section.title(),
+            section.title(),
             f"summary: {summary}",
             "post-to-site: true",
             "",

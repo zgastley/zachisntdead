@@ -4,7 +4,7 @@ version: 1
 # posts:
 #   - id: "<instagram_media_id>"
 #     publish: true
-#     section: art        # art | music | projects | field-notes
+#     section: art        # art | music | projects
 #     title: "Optional override title"
 #     summary: "1 sentence"
 #     media:
