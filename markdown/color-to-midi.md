@@ -69,4 +69,4 @@ At Ars Machina, people built their own pieces on the felt canvas and the instrum
 
 ## Status
 
-Still in progress. I'm currently making changes for a much bigger showing of the project. I plan to open source it eventually.
+Still in progress. I'm currently making changes for a much bigger showing of the project. I plan to open source it eventually. The whole history, update by update, is in the [Synesthesia Dev Log](../../synesthesia-log.html).

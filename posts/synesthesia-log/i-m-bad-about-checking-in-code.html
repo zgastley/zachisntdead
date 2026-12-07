@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I'm bad about checking in code · Zach Isn't Dead</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../theme.js" defer></script>
+  <script src="../../status.js" defer></script>
+  <script async src="https://www.instagram.com/embed.js"></script>
+</head>
+<body>
+  <div class="page">
+    <div class="nav">
+      <nav class="nav-links">
+        <a href="../../index.html#music">Music</a>
+        <a href="../../index.html#art">Art</a>
+        <a href="../../index.html#projects">Projects</a>
+        <a href="../../index.html#field-notes">Field Notes</a>
+        <a href="../../index.html#contact">Contact</a>
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4" fill="currentColor"></circle>
+              <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="2" x2="12" y2="5"></line>
+                <line x1="12" y1="19" x2="12" y2="22"></line>
+                <line x1="2" y1="12" x2="5" y2="12"></line>
+                <line x1="19" y1="12" x2="22" y2="12"></line>
+                <line x1="4.5" y1="4.5" x2="6.5" y2="6.5"></line>
+                <line x1="17.5" y1="17.5" x2="19.5" y2="19.5"></line>
+                <line x1="17.5" y1="6.5" x2="19.5" y2="4.5"></line>
+                <line x1="4.5" y1="19.5" x2="6.5" y2="17.5"></line>
+              </g>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"></path>
+            </svg>
+          </span>
+        </button>
+      </nav>
+    </div>
+    <div class="life-bar" role="status" aria-live="polite">
+      <div class="life-bar-inner">
+        <button class="life-bar-chip" type="button" aria-haspopup="dialog" aria-controls="life-modal">
+          <span class="life-heart" aria-hidden="true"></span>
+          <span class="life-pill">...probing...</span>
+        </button>
+      </div>
+    </div>
+    <div id="life-modal" class="life-modal" role="dialog" aria-modal="true" aria-labelledby="life-modal-title" hidden>
+      <div class="life-modal-card">
+        <button class="life-modal-close" type="button" aria-label="Close status details">×</button>
+        <h2 id="life-modal-title">Is he alive?</h2>
+        <p>
+          This reads my current heart rate from my tracker. If it's got a reading, I'm probably alive. If it doesn't
+          have a reading... I'm also probably alive but something broke. ¯\\_(ツ)_/¯
+        </p>
+      </div>
+    </div>
+
+    <main>
+      <section class="article-header">
+        <h1 class="title">I'm bad about checking in code</h1>
+        <div class="meta">2025-10-12 · Synesthesia Log</div>
+      </section>
+
+      <section class="article">
+<p>The commit message says it all: "Major update -- UI and color logic changes. I'm bad about checking in code."</p>
+
+<p>42 files. 7,596 new lines. 3,410 of those are just the web UI. One commit. Don't be like me.</p>
+
+<p>The big change is how it decides what a color even is. It used to only check hue ranges. Now there are options:</p>
+
+<svg class='diagram' viewBox='0 0 760 296' role='img' aria-label='HSV and LAB color detection, a calibration tool for LAB, and a hybrid where either one is enough'><defs><marker id='cs-arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='var(--muted)'/></marker></defs><text x='28' y='38' font-size='16' font-weight='700' fill='currentColor'>Three ways to decide what counts as “blue”</text><g><rect x='250' y='70' width='210' height='76' rx='8' fill='none' stroke='var(--muted)' stroke-opacity='0.6' stroke-width='1.25'/><text x='355.0' y='96.0' text-anchor='middle' font-size='14' font-weight='700' fill='currentColor'>HSV</text><text x='355.0' y='114.0' text-anchor='middle' font-size='12' fill='var(--muted)'>hue ranges, the original</text><text x='355.0' y='130.0' text-anchor='middle' font-size='12' fill='var(--muted)'>way it saw color</text></g><g><rect x='250' y='166' width='210' height='76' rx='8' fill='none' stroke='var(--muted)' stroke-opacity='0.6' stroke-width='1.25'/><text x='355.0' y='192.0' text-anchor='middle' font-size='14' font-weight='700' fill='currentColor'>LAB</text><text x='355.0' y='210.0' text-anchor='middle' font-size='12' fill='var(--muted)'>closer to how people</text><text x='355.0' y='226.0' text-anchor='middle' font-size='12' fill='var(--muted)'>see color differences</text></g><g><rect x='28' y='166' width='180' height='76' rx='8' fill='none' stroke='var(--muted)' stroke-opacity='0.6' stroke-width='1.25'/><text x='118.0' y='192.0' text-anchor='middle' font-size='14' font-weight='700' fill='currentColor'>Calibration</text><text x='118.0' y='210.0' text-anchor='middle' font-size='12' fill='var(--muted)'>click a color in the feed</text><text x='118.0' y='226.0' text-anchor='middle' font-size='12' fill='var(--muted)'>to get its LAB values</text></g><g><rect x='530' y='118' width='202' height='76' rx='8' fill='var(--accent)' fill-opacity='0.15' stroke='var(--accent)' stroke-width='2'/><text x='631.0' y='144.0' text-anchor='middle' font-size='14' font-weight='700' fill='currentColor'>Hybrid</text><text x='631.0' y='162.0' text-anchor='middle' font-size='12' fill='var(--muted)'>runs both; either one</text><text x='631.0' y='178.0' text-anchor='middle' font-size='12' fill='var(--muted)'>is enough to count</text></g><path d='M210 204H248' fill='none' stroke='var(--muted)' stroke-width='1.25' marker-end='url(#cs-arrow)'/><path d='M462 108L528 140' fill='none' stroke='var(--muted)' stroke-width='1.25' marker-end='url(#cs-arrow)'/><path d='M462 204L528 172' fill='none' stroke='var(--muted)' stroke-width='1.25' marker-end='url(#cs-arrow)'/><text x='28' y='276' text-anchor='start' font-size='12' fill='var(--muted)'>Each color can use its own method, picked in the web UI.</text></svg>
+
+<p>Also added logging, so when it plays the wrong note I can at least see why it thought that was a good idea.</p>
+
+<p class="thinking">A gallery is not going to have my lighting. LAB and the calibration tool are me getting nervous about that, five days out.</p>
+
+        <nav class="log-nav">
+          <a class="log-nav-prev" href="face-test.html">← Older: Face test</a>
+          <a class="log-nav-next" href="two-days-out.html">Newer: Two days out →</a>
+        </nav>
+        <a class="back-link" href="../../synesthesia-log.html">← Back to Synesthesia Log</a>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2026 ZachIsntDead.com. Built with curiosity.
+    </footer>
+  </div>
+</body>
+</html>

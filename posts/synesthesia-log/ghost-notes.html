@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ghost notes · Zach Isn't Dead</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../theme.js" defer></script>
+  <script src="../../status.js" defer></script>
+  <script async src="https://www.instagram.com/embed.js"></script>
+</head>
+<body>
+  <div class="page">
+    <div class="nav">
+      <nav class="nav-links">
+        <a href="../../index.html#music">Music</a>
+        <a href="../../index.html#art">Art</a>
+        <a href="../../index.html#projects">Projects</a>
+        <a href="../../index.html#field-notes">Field Notes</a>
+        <a href="../../index.html#contact">Contact</a>
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4" fill="currentColor"></circle>
+              <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="2" x2="12" y2="5"></line>
+                <line x1="12" y1="19" x2="12" y2="22"></line>
+                <line x1="2" y1="12" x2="5" y2="12"></line>
+                <line x1="19" y1="12" x2="22" y2="12"></line>
+                <line x1="4.5" y1="4.5" x2="6.5" y2="6.5"></line>
+                <line x1="17.5" y1="17.5" x2="19.5" y2="19.5"></line>
+                <line x1="17.5" y1="6.5" x2="19.5" y2="4.5"></line>
+                <line x1="4.5" y1="19.5" x2="6.5" y2="17.5"></line>
+              </g>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"></path>
+            </svg>
+          </span>
+        </button>
+      </nav>
+    </div>
+    <div class="life-bar" role="status" aria-live="polite">
+      <div class="life-bar-inner">
+        <button class="life-bar-chip" type="button" aria-haspopup="dialog" aria-controls="life-modal">
+          <span class="life-heart" aria-hidden="true"></span>
+          <span class="life-pill">...probing...</span>
+        </button>
+      </div>
+    </div>
+    <div id="life-modal" class="life-modal" role="dialog" aria-modal="true" aria-labelledby="life-modal-title" hidden>
+      <div class="life-modal-card">
+        <button class="life-modal-close" type="button" aria-label="Close status details">×</button>
+        <h2 id="life-modal-title">Is he alive?</h2>
+        <p>
+          This reads my current heart rate from my tracker. If it's got a reading, I'm probably alive. If it doesn't
+          have a reading... I'm also probably alive but something broke. ¯\\_(ツ)_/¯
+        </p>
+      </div>
+    </div>
+
+    <main>
+      <section class="article-header">
+        <h1 class="title">Ghost notes</h1>
+        <div class="meta">2026-10-18 · Synesthesia Log</div>
+      </section>
+
+      <section class="article">
+<p>The Ableton bridge hit its first wall this morning. It talks over UDP, which caps out at 9,216 bytes a message, and some replies were bigger than that. They just vanished. Now they get split into chunks of 8,000 bytes or less.</p>
+
+<p>The bigger one tonight was flicker. A still, softly lit scene breaks into flickering fragments (skin inside a face is the worst), and every fragment counted as a brand-new object that could play a note. In one session the object IDs got up to about 47,000. Forty-seven thousand.</p>
+
+<p>Now a blob sitting inside a bigger blob of the same color counts as part of it, and wobbling in place doesn't count as moving.</p>
+
+<svg class='diagram' viewBox='0 0 760 260' role='img' aria-label='After the flicker fix, new objects per second fell from 40 to 20 and notes per second from 33.5 to 16.8'><text x='28' y='38' font-size='16' font-weight='700' fill='currentColor'>After the flicker fix, per second</text><text x='156' y='100' text-anchor='end' font-size='14' font-weight='700' fill='currentColor'>New objects</text><rect x='170' y='70' width='480.0' height='24' rx='4' fill='var(--muted)' fill-opacity='0.35'/><text x='658.0' y='87' text-anchor='start' font-size='12' fill='var(--muted)'>40 before</text><rect x='170' y='100' width='240.0' height='24' rx='4' fill='var(--accent)'/><text x='418.0' y='117' text-anchor='start' font-size='12' font-weight='700' fill='currentColor'>20 after</text><text x='156' y='186' text-anchor='end' font-size='14' font-weight='700' fill='currentColor'>Notes</text><rect x='170' y='156' width='402.0' height='24' rx='4' fill='var(--muted)' fill-opacity='0.35'/><text x='580.0' y='173' text-anchor='start' font-size='12' fill='var(--muted)'>33.5 before</text><rect x='170' y='186' width='201.6' height='24' rx='4' fill='var(--accent)'/><text x='379.6' y='203' text-anchor='start' font-size='12' font-weight='700' fill='currentColor'>16.8 after</text><text x='28' y='244' text-anchor='start' font-size='12' fill='var(--muted)'>Measured on the same recording before and after. Half of what it was hearing wasn&#x27;t there.</text></svg>
+
+<h2>Next up</h2>
+
+<ul>
+  <li>Expression in Band mode</li>
+  <li>Better suggestions for which color plays which role</li>
+  <li>Less fragment flicker</li>
+  <li>CC effects in v2</li>
+  <li>Chords from overlapping colors in v2</li>
+</ul>
+
+<p class="thinking">Half the notes were ghosts. A little humbling that it still sounded okay.</p>
+
+        <nav class="log-nav">
+          <a class="log-nav-prev" href="band-mode.html">← Older: Band mode</a>
+          <a class="log-nav-next" href="written-up.html">Newer: Written up →</a>
+        </nav>
+        <a class="back-link" href="../../synesthesia-log.html">← Back to Synesthesia Log</a>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2026 ZachIsntDead.com. Built with curiosity.
+    </footer>
+  </div>
+</body>
+</html>

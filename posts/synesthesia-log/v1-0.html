@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>v1.0 · Zach Isn't Dead</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../theme.js" defer></script>
+  <script src="../../status.js" defer></script>
+  <script async src="https://www.instagram.com/embed.js"></script>
+</head>
+<body>
+  <div class="page">
+    <div class="nav">
+      <nav class="nav-links">
+        <a href="../../index.html#music">Music</a>
+        <a href="../../index.html#art">Art</a>
+        <a href="../../index.html#projects">Projects</a>
+        <a href="../../index.html#field-notes">Field Notes</a>
+        <a href="../../index.html#contact">Contact</a>
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4" fill="currentColor"></circle>
+              <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="2" x2="12" y2="5"></line>
+                <line x1="12" y1="19" x2="12" y2="22"></line>
+                <line x1="2" y1="12" x2="5" y2="12"></line>
+                <line x1="19" y1="12" x2="22" y2="12"></line>
+                <line x1="4.5" y1="4.5" x2="6.5" y2="6.5"></line>
+                <line x1="17.5" y1="17.5" x2="19.5" y2="19.5"></line>
+                <line x1="17.5" y1="6.5" x2="19.5" y2="4.5"></line>
+                <line x1="4.5" y1="19.5" x2="6.5" y2="17.5"></line>
+              </g>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"></path>
+            </svg>
+          </span>
+        </button>
+      </nav>
+    </div>
+    <div class="life-bar" role="status" aria-live="polite">
+      <div class="life-bar-inner">
+        <button class="life-bar-chip" type="button" aria-haspopup="dialog" aria-controls="life-modal">
+          <span class="life-heart" aria-hidden="true"></span>
+          <span class="life-pill">...probing...</span>
+        </button>
+      </div>
+    </div>
+    <div id="life-modal" class="life-modal" role="dialog" aria-modal="true" aria-labelledby="life-modal-title" hidden>
+      <div class="life-modal-card">
+        <button class="life-modal-close" type="button" aria-label="Close status details">×</button>
+        <h2 id="life-modal-title">Is he alive?</h2>
+        <p>
+          This reads my current heart rate from my tracker. If it's got a reading, I'm probably alive. If it doesn't
+          have a reading... I'm also probably alive but something broke. ¯\\_(ツ)_/¯
+        </p>
+      </div>
+    </div>
+
+    <main>
+      <section class="article-header">
+        <h1 class="title">v1.0</h1>
+        <div class="meta">2026-05-20 · Synesthesia Log</div>
+      </section>
+
+      <section class="article">
+<p>Two years and six days after the first commit, I'm calling it 1.0.</p>
+
+<p>Last thing in was MIDI CC. Every color now controls one effect, and the more of it there is in frame, the further the knob turns:</p>
+
+<svg class='diagram' viewBox='0 0 760 300' role='img' aria-label='MIDI CC map: each of twelve colors controls one effect, such as red for reverb and orange for filter cutoff'><text x='28' y='38' font-size='16' font-weight='700' fill='currentColor'>Each color turns one knob; the bigger it is, the further it turns</text><rect x='28' y='62' width='172' height='50' rx='8' fill='none' stroke='var(--muted)' stroke-opacity='0.6' stroke-width='1.25'/><rect x='38' y='74' width='26' height='26' rx='5' fill='#e0201b' stroke='var(--muted)' stroke-opacity='0.5'/><text x='74' y='84' text-anchor='start' font-size='13' font-weight='700' fill='currentColor'>Reverb</text><text x='74' y='101' text-anchor='start' font-size='11' fill='var(--muted)'>Red · CC 91</text><rect x='208' y='62' width='172' height='50' rx='8' fill='none' stroke='var(--muted)' stroke-opacity='0.6' stroke-width='1.25'/><rect x='218' y='74' width='26' height='26' rx='5' fill='#f08c1a' stroke='var(--muted)' stroke-opacity='0.5'/><text x='254' y='84' text-anchor='start' font-size='13' font-weight='700' fill='currentColor'>Filter cutoff</text><text x='254' y='101' text-anchor='start' font-size='11' fill='var(--muted)'>Orange · CC 74</text><rect x='388' y='62' width='172' height='50' rx='8' fill='none' stroke='var(--muted)' stroke-opacity='0.6' stroke-width='1.25'/><rect x='398' y='74' width='26' height='26' rx='5' fill='#f2d518' stroke='var(--muted)' stroke-opacity='0.5'/><text x='434' y='84' text-anchor='start' font-size='13' font-weight='700' fill='currentColor'>Attack</text><text x='434' y='101' text-anchor='start' font-size='11' fill='var(--muted)'>Yellow · CC 73</text><rect x='568' y='62' width='172' height='50' rx='8' fill='none' stroke='var(--muted)' stroke-opacity='0.6' stroke-width='1.25'/><rect x='578' y='74' width='26' height='26' rx='5' fill='#2e9e44' stroke='var(--muted)' stroke-opacity='0.5'/><text x='614' y='84' text-anchor='start' font-size='13' font-weight='700' fill='currentColor'>Expression</text><text x='614' y='101' text-anchor='start' font-size='11' fill='var(--muted)'>Green · CC 11</text><rect x='28' y='130' width='172' height='50' rx='8' fill='none' stroke='var(--muted)' stroke-opacity='0.6' stroke-width='1.25'/><rect x='38' y='142' width='26' height='26' rx='5' fill='#19b5c8' stroke='var(--muted)' stroke-opacity='0.5'/><text x='74' y='152' text-anchor='start' font-size='13' font-weight='700' fill='currentColor'>Vibrato rate</text><text x='74' y='169' text-anchor='start' font-size='11' fill='var(--muted)'>Cyan · CC 76</text><rect x='208' y='130' width='172' height='50' rx='8' fill='none' stroke='var(--muted)' stroke-opacity='0.6' stroke-width='1.25'/><rect x='218' y='142' width='26' height='26' rx='5' fill='#1f4fb4' stroke='var(--muted)' stroke-opacity='0.5'/><text x='254' y='152' text-anchor='start' font-size='13' font-weight='700' fill='currentColor'>Release</text><text x='254' y='169' text-anchor='start' font-size='11' fill='var(--muted)'>Blue · CC 72</text><rect x='388' y='130' width='172' height='50' rx='8' fill='none' stroke='var(--muted)' stroke-opacity='0.6' stroke-width='1.25'/><rect x='398' y='142' width='26' height='26' rx='5' fill='#4b2c96' stroke='var(--muted)' stroke-opacity='0.5'/><text x='434' y='152' text-anchor='start' font-size='13' font-weight='700' fill='currentColor'>Resonance</text><text x='434' y='169' text-anchor='start' font-size='11' fill='var(--muted)'>Indigo · CC 71</text><rect x='568' y='130' width='172' height='50' rx='8' fill='none' stroke='var(--muted)' stroke-opacity='0.6' stroke-width='1.25'/><rect x='578' y='142' width='26' height='26' rx='5' fill='#8a2be2' stroke='var(--muted)' stroke-opacity='0.5'/><text x='614' y='152' text-anchor='start' font-size='13' font-weight='700' fill='currentColor'>Chorus</text><text x='614' y='169' text-anchor='start' font-size='11' fill='var(--muted)'>Violet · CC 93</text><rect x='28' y='198' width='172' height='50' rx='8' fill='none' stroke='var(--muted)' stroke-opacity='0.6' stroke-width='1.25'/><rect x='38' y='210' width='26' height='26' rx='5' fill='#ffffff' stroke='var(--muted)' stroke-opacity='0.5'/><text x='74' y='220' text-anchor='start' font-size='13' font-weight='700' fill='currentColor'>Volume</text><text x='74' y='237' text-anchor='start' font-size='11' fill='var(--muted)'>White · CC 7</text><rect x='208' y='198' width='172' height='50' rx='8' fill='none' stroke='var(--muted)' stroke-opacity='0.6' stroke-width='1.25'/><rect x='218' y='210' width='26' height='26' rx='5' fill='#c8c8c8' stroke='var(--muted)' stroke-opacity='0.5'/><text x='254' y='220' text-anchor='start' font-size='13' font-weight='700' fill='currentColor'>Pan</text><text x='254' y='237' text-anchor='start' font-size='11' fill='var(--muted)'>Light Gray · CC 10</text><rect x='388' y='198' width='172' height='50' rx='8' fill='none' stroke='var(--muted)' stroke-opacity='0.6' stroke-width='1.25'/><rect x='398' y='210' width='26' height='26' rx='5' fill='#5a5a5a' stroke='var(--muted)' stroke-opacity='0.5'/><text x='434' y='220' text-anchor='start' font-size='13' font-weight='700' fill='currentColor'>Detune</text><text x='434' y='237' text-anchor='start' font-size='11' fill='var(--muted)'>Dark Gray · CC 94</text><rect x='568' y='198' width='172' height='50' rx='8' fill='none' stroke='var(--muted)' stroke-opacity='0.6' stroke-width='1.25'/><rect x='578' y='210' width='26' height='26' rx='5' fill='#111111' stroke='var(--muted)' stroke-opacity='0.5'/><text x='614' y='220' text-anchor='start' font-size='13' font-weight='700' fill='currentColor'>Portamento</text><text x='614' y='237' text-anchor='start' font-size='11' fill='var(--muted)'>Black · CC 75</text><text x='28' y='284' text-anchor='start' font-size='12' fill='var(--muted)'>All twelve go out on one shared effects port, separate from the notes.</text></svg>
+
+<p>Also set up automated builds, like a professional.</p>
+
+<p class="thinking">1.0 mostly means drawing a line. Everything after this gets to be bigger.</p>
+
+        <nav class="log-nav">
+          <a class="log-nav-prev" href="oh-hey-it-s-me-again.html">← Older: Oh hey, it's me again</a>
+          <a class="log-nav-next" href="every-object-gets-its-own-voice.html">Newer: Every object gets its own voice →</a>
+        </nav>
+        <a class="back-link" href="../../synesthesia-log.html">← Back to Synesthesia Log</a>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2026 ZachIsntDead.com. Built with curiosity.
+    </footer>
+  </div>
+</body>
+</html>

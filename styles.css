@@ -969,3 +969,24 @@
         transition: none !important;
       }
     }
+
+    /* Synesthesia dev log */
+    .article blockquote {
+      margin: 0;
+      padding: 4px 0 4px 16px;
+      border-left: 3px solid var(--outline);
+      color: var(--muted);
+    }
+
+    .log-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 16px;
+      border-top: 1px solid var(--outline);
+    }
+
+    .log-nav-next {
+      margin-left: auto;
+    }

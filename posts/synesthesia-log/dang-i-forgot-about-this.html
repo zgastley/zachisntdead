@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dang, I forgot about this · Zach Isn't Dead</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../theme.js" defer></script>
+  <script src="../../status.js" defer></script>
+  <script async src="https://www.instagram.com/embed.js"></script>
+</head>
+<body>
+  <div class="page">
+    <div class="nav">
+      <nav class="nav-links">
+        <a href="../../index.html#music">Music</a>
+        <a href="../../index.html#art">Art</a>
+        <a href="../../index.html#projects">Projects</a>
+        <a href="../../index.html#field-notes">Field Notes</a>
+        <a href="../../index.html#contact">Contact</a>
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4" fill="currentColor"></circle>
+              <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="2" x2="12" y2="5"></line>
+                <line x1="12" y1="19" x2="12" y2="22"></line>
+                <line x1="2" y1="12" x2="5" y2="12"></line>
+                <line x1="19" y1="12" x2="22" y2="12"></line>
+                <line x1="4.5" y1="4.5" x2="6.5" y2="6.5"></line>
+                <line x1="17.5" y1="17.5" x2="19.5" y2="19.5"></line>
+                <line x1="17.5" y1="6.5" x2="19.5" y2="4.5"></line>
+                <line x1="4.5" y1="19.5" x2="6.5" y2="17.5"></line>
+              </g>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"></path>
+            </svg>
+          </span>
+        </button>
+      </nav>
+    </div>
+    <div class="life-bar" role="status" aria-live="polite">
+      <div class="life-bar-inner">
+        <button class="life-bar-chip" type="button" aria-haspopup="dialog" aria-controls="life-modal">
+          <span class="life-heart" aria-hidden="true"></span>
+          <span class="life-pill">...probing...</span>
+        </button>
+      </div>
+    </div>
+    <div id="life-modal" class="life-modal" role="dialog" aria-modal="true" aria-labelledby="life-modal-title" hidden>
+      <div class="life-modal-card">
+        <button class="life-modal-close" type="button" aria-label="Close status details">×</button>
+        <h2 id="life-modal-title">Is he alive?</h2>
+        <p>
+          This reads my current heart rate from my tracker. If it's got a reading, I'm probably alive. If it doesn't
+          have a reading... I'm also probably alive but something broke. ¯\\_(ツ)_/¯
+        </p>
+      </div>
+    </div>
+
+    <main>
+      <section class="article-header">
+        <h1 class="title">Dang, I forgot about this</h1>
+        <div class="meta">2025-09-16 · Synesthesia Log</div>
+      </section>
+
+      <section class="article">
+<p>Dang, I forgot about this. Life is crazy sometimes. My last commit was May of last year. Sixteen months. Cool cool cool.</p>
+
+<p>Anyway, I'm back, and I came back hungry. One commit tonight added a web UI, a scale manager, chord detection, a timing engine, performance metrics and a memory pool for the detection loop. Then two more commits before I stopped. I'm calling it a new journey, mostly because that's what I typed in the commit message.</p>
+
+<h2>The problem</h2>
+
+<p>I started this round by writing specs first, like a grown-up. The problem statement says it better than I would:</p>
+
+<blockquote>The chords sound poor because they don&#39;t follow proper musical theory.</blockquote>
+
+<p>That's it. That's the whole problem. It can see colors just fine. It just doesn't sound like anything you'd want to listen to.</p>
+
+<h2>What's new</h2>
+
+<ul>
+  <li><strong>Scales:</strong> every color now plays a note from the chosen scale and root, so whatever's in frame stays in key.</li>
+  <li><strong>Chords:</strong> overlapping colors build a chord, and the bigger the overlap, the richer the chord.</li>
+  <li><strong>Timing:</strong> notes can snap to the beat at a set BPM.</li>
+  <li><strong>A real control panel:</strong> in the browser, instead of sliders in an OpenCV window.</li>
+</ul>
+
+<h2>Rhythm</h2>
+
+<p>There are five patterns for when a color plays inside a bar:</p>
+
+<svg class='diagram' viewBox='0 0 760 330' role='img' aria-label='Five rhythm patterns: downbeat, backbeat, all beats, a syncopated pattern that is really beats one and three, and random at thirty percent'><text x='28' y='38' font-size='16' font-weight='700' fill='currentColor'>The five rhythm patterns, one bar of four beats</text><text x='268.0' y='62' text-anchor='middle' font-size='12' fill='var(--muted)'>beat 1</text><text x='364.0' y='62' text-anchor='middle' font-size='12' fill='var(--muted)'>beat 2</text><text x='460.0' y='62' text-anchor='middle' font-size='12' fill='var(--muted)'>beat 3</text><text x='556.0' y='62' text-anchor='middle' font-size='12' fill='var(--muted)'>beat 4</text><text x='204' y='95.0' text-anchor='end' font-size='14' font-weight='700' fill='currentColor'>Downbeat</text><rect x='226' y='70' width='84' height='40' rx='6' fill='var(--accent)'/><rect x='322' y='70' width='84' height='40' rx='6' fill='none' stroke='var(--muted)' stroke-opacity='0.4'/><rect x='418' y='70' width='84' height='40' rx='6' fill='none' stroke='var(--muted)' stroke-opacity='0.4'/><rect x='514' y='70' width='84' height='40' rx='6' fill='none' stroke='var(--muted)' stroke-opacity='0.4'/><text x='204' y='143.0' text-anchor='end' font-size='14' font-weight='700' fill='currentColor'>Backbeat</text><rect x='226' y='118' width='84' height='40' rx='6' fill='none' stroke='var(--muted)' stroke-opacity='0.4'/><rect x='322' y='118' width='84' height='40' rx='6' fill='var(--accent)'/><rect x='418' y='118' width='84' height='40' rx='6' fill='none' stroke='var(--muted)' stroke-opacity='0.4'/><rect x='514' y='118' width='84' height='40' rx='6' fill='var(--accent)'/><text x='204' y='191.0' text-anchor='end' font-size='14' font-weight='700' fill='currentColor'>All beats</text><rect x='226' y='166' width='84' height='40' rx='6' fill='var(--accent)'/><rect x='322' y='166' width='84' height='40' rx='6' fill='var(--accent)'/><rect x='418' y='166' width='84' height='40' rx='6' fill='var(--accent)'/><rect x='514' y='166' width='84' height='40' rx='6' fill='var(--accent)'/><text x='204' y='239.0' text-anchor='end' font-size='14' font-weight='700' fill='currentColor'>“Syncopated”</text><rect x='226' y='214' width='84' height='40' rx='6' fill='var(--accent)'/><rect x='322' y='214' width='84' height='40' rx='6' fill='none' stroke='var(--muted)' stroke-opacity='0.4'/><rect x='418' y='214' width='84' height='40' rx='6' fill='var(--accent)'/><rect x='514' y='214' width='84' height='40' rx='6' fill='none' stroke='var(--muted)' stroke-opacity='0.4'/><text x='204' y='287.0' text-anchor='end' font-size='14' font-weight='700' fill='currentColor'>Random</text><rect x='226' y='262' width='84' height='40' rx='6' fill='var(--accent)' fill-opacity='0.3' stroke='var(--accent)' stroke-dasharray='3 3'/><text x='268.0' y='286.0' text-anchor='middle' font-size='11' fill='var(--muted)'>30%</text><rect x='322' y='262' width='84' height='40' rx='6' fill='var(--accent)' fill-opacity='0.3' stroke='var(--accent)' stroke-dasharray='3 3'/><text x='364.0' y='286.0' text-anchor='middle' font-size='11' fill='var(--muted)'>30%</text><rect x='418' y='262' width='84' height='40' rx='6' fill='var(--accent)' fill-opacity='0.3' stroke='var(--accent)' stroke-dasharray='3 3'/><text x='460.0' y='286.0' text-anchor='middle' font-size='11' fill='var(--muted)'>30%</text><rect x='514' y='262' width='84' height='40' rx='6' fill='var(--accent)' fill-opacity='0.3' stroke='var(--accent)' stroke-dasharray='3 3'/><text x='556.0' y='286.0' text-anchor='middle' font-size='11' fill='var(--muted)'>30%</text><text x='28' y='316' text-anchor='start' font-size='12' fill='var(--muted)'>“Syncopated” is coded as beats 1 and 3, which is about as on-the-beat as it gets.</text></svg>
+
+<p>Yes, "Syncopated" is beats 1 and 3 right now. Syncopation is hard, okay. There's swing and groove in there too, in theory.</p>
+
+<p class="thinking">I want this to sound like music, not a science fair project. I don't totally know what it turns into yet, but it starts with it sounding good.</p>
+
+        <nav class="log-nav">
+          <a class="log-nav-prev" href="test-night.html">← Older: Test night</a>
+          <a class="log-nav-next" href="face-test.html">Newer: Face test →</a>
+        </nav>
+        <a class="back-link" href="../../synesthesia-log.html">← Back to Synesthesia Log</a>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2026 ZachIsntDead.com. Built with curiosity.
+    </footer>
+  </div>
+</body>
+</html>

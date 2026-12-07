@@ -328,7 +328,28 @@ def build_single_html(fm: FrontMatter, images: list[tuple[str, str]]) -> str:
     return html
 
 
-def build_post(fm: FrontMatter, lines: list[str]) -> Path:
+def standalone_page(section: str) -> bool:
+    """A section whose sections/<name>.html is a full page gets its own URL."""
+    section_file = ROOT / "sections" / f"{section}.html"
+    return section_file.exists() and section_file.read_text().lstrip().lower().startswith("<!doctype")
+
+
+def log_nav(prev_post: tuple[str, str] | None, next_post: tuple[str, str] | None) -> str:
+    parts = ['        <nav class="log-nav">']
+    if prev_post:
+        parts.append(f'          <a class="log-nav-prev" href="{prev_post[1]}">← Older: {prev_post[0]}</a>')
+    if next_post:
+        parts.append(f'          <a class="log-nav-next" href="{next_post[1]}">Newer: {next_post[0]} →</a>')
+    parts.append("        </nav>")
+    return "\n".join(parts)
+
+
+def build_post(
+    fm: FrontMatter,
+    lines: list[str],
+    prev_post: tuple[str, str] | None = None,
+    next_post: tuple[str, str] | None = None,
+) -> Path:
     gallery_images, body_lines = split_gallery_and_body(lines, fm.type == "gallery")
     content_html = markdown_to_html(body_lines)
 
@@ -339,9 +360,16 @@ def build_post(fm: FrontMatter, lines: list[str]) -> Path:
 
     section_label = fm.section.replace("-", " ").title()
 
+    if standalone_page(fm.section):
+        back_href = f"../../{fm.section}.html"
+        footer = log_nav(prev_post, next_post) + "\n"
+    else:
+        back_href = f"../../index.html#{fm.section}"
+        footer = ""
+
     html = re.sub(
         r"<section class=\"article\">[\s\S]*?</section>",
-        f"<section class=\"article\">\n{content_html}\n        <a class=\"back-link\" href=\"../../index.html#{fm.section}\">← Back to {section_label}</a>\n      </section>",
+        lambda _m: f"<section class=\"article\">\n{content_html}\n{footer}        <a class=\"back-link\" href=\"{back_href}\">← Back to {section_label}</a>\n      </section>",
         html,
         count=1,
     )
@@ -374,6 +402,8 @@ def rebuild_section_lists(entries: list[tuple[FrontMatter, Path, str]]) -> None:
         for fm, out_file, summary in items:
             href = f"posts/{fm.section}/{out_file.name}"
             meta = fm.label or fm.type.title()
+            if standalone_page(section):
+                meta = f"<time datetime=\"{fm.date}\">{fm.date}</time>"
             generated.append(
                 "\n".join([
                     "    <article class=\"post-item\" data-origin=\"md\">",
@@ -399,8 +429,8 @@ def main() -> None:
         print("No markdown directory found.")
         return
 
-    entries: list[tuple[FrontMatter, Path, str]] = []
-    for md_path in MARKDOWN_DIR.glob("*.md"):
+    parsed: list[tuple[FrontMatter, list[str]]] = []
+    for md_path in sorted(MARKDOWN_DIR.glob("*.md")):
         lines = md_path.read_text().split("\n")
         try:
             blank_index = lines.index("")
@@ -408,8 +438,22 @@ def main() -> None:
             raise SystemExit(f"Missing blank line after front matter in {md_path}")
 
         fm = parse_front_matter(lines[:blank_index], md_path)
-        body_lines = lines[blank_index + 1 :]
-        out_file = build_post(fm, body_lines)
+        parsed.append((fm, lines[blank_index + 1 :]))
+
+    # Older/newer links between posts of a section that has its own page.
+    neighbours: dict[Path, tuple[tuple[str, str] | None, tuple[str, str] | None]] = {}
+    for section in {fm.section for fm, _ in parsed}:
+        if not standalone_page(section):
+            continue
+        posts = sorted((fm for fm, _ in parsed if fm.section == section and fm.post_to_site), key=lambda f: f.date)
+        links = [(f.title, f"{slugify(f.title)}.html") for f in posts]
+        for i, f in enumerate(posts):
+            neighbours[f.source] = (links[i - 1] if i > 0 else None, links[i + 1] if i + 1 < len(links) else None)
+
+    entries: list[tuple[FrontMatter, Path, str]] = []
+    for fm, body_lines in parsed:
+        prev_post, next_post = neighbours.get(fm.source, (None, None))
+        out_file = build_post(fm, body_lines, prev_post, next_post)
         summary = fm.summary or extract_summary(body_lines)
         entries.append((fm, out_file, summary))
 
