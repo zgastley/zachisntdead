@@ -23,7 +23,7 @@
 .tile-cap .ct { float: right; font-size: .75rem; opacity: .8; }
 
 /* Lightbox */
-.art-box { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .65); display: grid; place-items: center; padding: 16px; }
+.art-box { position: fixed; inset: 0; z-index: 1000; background: rgba(0, 0, 0, .65); display: grid; place-items: center; padding: 16px; }
 .art-box[hidden] { display: none; }
 body.art-box-open { overflow: hidden; }
 .art-box-card { position: relative; width: 100%; max-width: min(900px, 94vw); max-height: 94vh; overflow: auto;

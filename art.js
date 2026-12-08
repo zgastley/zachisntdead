@@ -2,6 +2,8 @@
   const grid = document.getElementById("art-grid");
   const box = document.getElementById("art-box");
   if (!grid || !box) return;
+  // Sections animate with a transform, which would trap a fixed overlay inside them.
+  document.body.append(box);
   const img = document.getElementById("art-box-img");
   const strip = document.getElementById("art-box-strip");
   const title = document.getElementById("art-box-title");
