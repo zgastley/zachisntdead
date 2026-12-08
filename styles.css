@@ -828,11 +828,22 @@
 
     .article {
       display: grid;
-      gap: 18px;
+      gap: 14px;
     }
 
-    .article h2 {
-      margin: 18px 0 4px;
+    /* Grid gaps don't collapse with margins, so let the gap do the spacing. */
+    .article > *,
+    .article > p {
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+
+    .article > h2 {
+      margin: 14px 0 -4px;
+    }
+
+    .article > h3 {
+      margin: 6px 0 -6px;
     }
 
     .back-link {

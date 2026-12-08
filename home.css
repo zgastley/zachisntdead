@@ -1,0 +1,81 @@
+/* Home page: art by year, Synesthesia hub, music cards. */
+.sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.section .lede { max-width: 62ch; margin: 0 0 22px; }
+
+/* Art, grouped by year */
+.art-years { margin-bottom: 18px; }
+.yd { border-top: 1px solid var(--rule); }
+.yd:last-of-type { border-bottom: 1px solid var(--rule); }
+.yd > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 10px; padding: 14px 2px;
+  font-family: "Fraunces", "Times New Roman", serif; font-size: 1.5rem; color: var(--ink); }
+.yd > summary::-webkit-details-marker { display: none; }
+.yd > summary::before { content: "+"; width: 1ch; color: var(--accent); }
+.yd[open] > summary::before { content: "\2212"; }
+.yd > summary span { font: 400 .82rem/1 "Sora", system-ui, sans-serif; color: var(--muted); }
+.yd > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.art-grid { columns: 4 200px; column-gap: 14px; padding: 4px 0 18px; }
+.tile { break-inside: avoid; display: block; width: 100%; margin: 0 0 14px; padding: 0; border: 1px solid var(--outline);
+  border-radius: 6px; overflow: hidden; background: var(--card); color: var(--ink); text-align: left; font: inherit; cursor: pointer; }
+.tile img { display: block; width: 100%; height: auto; transition: transform .3s ease; }
+.tile:hover img { transform: scale(1.03); }
+.tile:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.tile-cap { display: block; padding: 9px 12px; border-top: 1px solid var(--outline); font-size: .82rem; color: var(--muted); }
+.tile-cap .ct { float: right; font-size: .75rem; opacity: .8; }
+
+/* Lightbox */
+.art-box { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .65); display: grid; place-items: center; padding: 16px; }
+.art-box[hidden] { display: none; }
+body.art-box-open { overflow: hidden; }
+.art-box-card { position: relative; width: 100%; max-width: min(900px, 94vw); max-height: 94vh; overflow: auto;
+  background: var(--card); color: var(--ink); border-radius: 10px; padding: 22px; }
+.art-box-close { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border: 0; background: none;
+  color: var(--ink); font-size: 1.6rem; cursor: pointer; }
+.art-box-img { display: block; max-width: 100%; max-height: 70vh; margin: 0 auto 14px; border-radius: 4px; }
+.art-box-strip { display: flex; gap: 8px; overflow-x: auto; margin: 0 0 14px; padding-bottom: 4px; }
+.art-box-strip[hidden] { display: none; }
+.art-box-strip button { flex: none; padding: 0; border: 2px solid transparent; border-radius: 4px; background: none; cursor: pointer; line-height: 0; }
+.art-box-strip button[aria-current="true"] { border-color: var(--accent); }
+.art-box-strip img { width: 64px; height: 64px; object-fit: cover; border-radius: 2px; }
+.art-box-card h3 { font-family: "Fraunces", "Times New Roman", serif; margin: 0 0 4px; }
+.art-box-cap { margin: 0; color: var(--muted); font-size: .9rem; }
+.art-box-desc { margin: 10px 0 0; font-size: .95rem; }
+.art-box-desc[hidden] { display: none; }
+
+/* Synesthesia hub */
+.hub { background: #0c0c10; color: #f5ead9; border-radius: 10px; padding: clamp(20px, 3.5vw, 40px); display: grid; gap: 26px; }
+.hub h3 { font-family: "Fraunces", "Times New Roman", serif; font-size: clamp(1.8rem, 3.6vw, 2.6rem); color: #fff; margin: 0; line-height: 1.1; }
+.hub-meta { font-size: .78rem; font-weight: 600; color: #95d9c3; margin-bottom: 4px; }
+.section .hub-quote { font-family: "Fraunces", "Times New Roman", serif; font-size: 1.15rem; max-width: 52ch; color: #ffd9c2; margin: 8px 0 0; }
+.doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.door { display: flex; flex-direction: column; background: #17171d; border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 8px; overflow: hidden; color: inherit; text-decoration: none; }
+.door:hover, .door:focus-visible { border-color: #95d9c3; outline: none; }
+.door video { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #000; }
+.door div { padding: 12px 14px 16px; }
+.door strong { display: block; font-family: "Fraunces", "Times New Roman", serif; font-size: 1.15rem; margin-bottom: 2px; }
+.door span { font-size: .82rem; color: #c7b9a7; }
+.reel-wrap h4 { margin: 0 0 10px; font-weight: 500; font-size: .9rem; color: #c7b9a7; }
+.reel { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+.reel video { flex: none; width: clamp(120px, 15vw, 160px); aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px;
+  scroll-snap-align: start; background: #000; }
+
+/* Music */
+.music-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.rel { display: flex; flex-direction: column; gap: 10px; background: var(--card); border: 1px solid var(--outline); border-radius: 8px; padding: 18px; }
+.rel h3 { font-family: "Fraunces", "Times New Roman", serif; margin: 0; font-size: 1.35rem; }
+.rel p { margin: 0; font-size: .92rem; }
+.rel .bandcamp-frame { min-width: 0; margin: auto 0 0; }
+.rel .embed-wrap.video { margin-top: auto; }
+.rel .embed-wrap.video + .bandcamp-frame { margin-top: 0; }
+.more summary { cursor: pointer; color: var(--accent); font-size: .85rem; }
+.more p { margin-top: 8px; }
+
+/* Footer links */
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; }
+
+@media (max-width: 860px) {
+  .doors, .music-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile img { transition: none; }
+}
