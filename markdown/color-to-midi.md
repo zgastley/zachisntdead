@@ -61,7 +61,7 @@ October 2025, testing it on my own face. This run was set to the blues scale at 
 
 <video class="post-video" controls playsinline preload="none" poster="../../assets/color-to-midi/face-test-2025-10.jpg"><source src="../../assets/color-to-midi/face-test-2025-10.mp4" type="video/mp4"></video>
 
-## From the show
+## From the first live demo
 
 At Ars Machina, people built their own pieces on the felt canvas and the instrument played them. These are six of them, with the sound each one made.
 
