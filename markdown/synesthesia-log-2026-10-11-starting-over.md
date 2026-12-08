@@ -28,4 +28,4 @@ By the end of the night it also had:
 - **A tempo clock** that can lead or follow MIDI clock from Ableton, with notes snapping to a grid.
 - **Compose mode:** type in a chord progression and each color plays a note from whichever chord is up.
 
-<p class="thinking">Rewriting from scratch a year after the show. I think I finally know what this is supposed to be, and the old code was built for something else.</p>
+<p class="thinking">Rewriting from scratch a year after the first live demo. I think I finally know what this is supposed to be, and the old code was built for something else.</p>

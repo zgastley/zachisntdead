@@ -24,7 +24,7 @@ Oooog boy, I love this one. Synesthesia is an interactive piece I debuted at the
 
 It's a felt canvas, a pile of colored felt shapes, a webcam and a program I wrote. People put shapes on the canvas and the program turns what it sees into music. The color of a piece picks the note, its size picks the octave, overlapping colors make chords, and the tempo follows how much is going on. The canvas starts blank and builds up as people add to it.
 
-The way I described it for the show: this piece turns color and shape into sound, allowing a machine to do something deeply human: create music. It's a collaboration between people and code.
+The way I described it for the demo: this piece turns color and shape into sound, allowing a machine to do something deeply human: create music. It's a collaboration between people and code.
 
 The software behind it is its own project. More on that in [Color to MIDI](../projects/color-to-midi.html) post if I get to it.
 

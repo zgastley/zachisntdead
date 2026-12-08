@@ -15,4 +15,4 @@ The big change is how it decides what a color even is. It used to only check hue
 
 Also added logging, so when it plays the wrong note I can at least see why it thought that was a good idea.
 
-<p class="thinking">A gallery is not going to have my lighting. LAB and the calibration tool are me getting nervous about that, five days out.</p>
+<p class="thinking">The studio is not going to have my lighting. LAB and the calibration tool are me getting nervous about that, five days before the demo.</p>

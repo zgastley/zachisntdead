@@ -3,9 +3,9 @@ date: 2026-10-17
 section: synesthesia-log
 type: single
 post-to-site: true
-summary: A year after the show opened, every color gets a job.
+summary: A year after the first live demo, every color gets a job.
 
-A year ago today the show opened. Feels right to be working on it.
+A year ago today was the first live demo. Feels right to be working on it.
 
 ## Band mode
 
@@ -26,4 +26,4 @@ So a canvas isn't just a pile of notes anymore. It's a bass line, some pads, a l
 
 Also started a bridge that talks to Ableton directly instead of just sending it MIDI. First two steps are in.
 
-<p class="thinking">This one comes straight from the show. People were already treating the colors like instruments, so now they are.</p>
+<p class="thinking">This one comes straight from the demo. People were already treating the colors like instruments, so now they are.</p>
