@@ -3,9 +3,14 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+from html import escape
 import re
 
 ROOT = Path(__file__).resolve().parent
+SITE_URL = "https://zachisntdead.com"
+DEFAULT_IMAGE = f"{SITE_URL}/assets/ZID.png"
+# Top-level pages listed in sitemap.xml alongside the generated posts.
+STATIC_PAGES = ["", "about.html", "build-log.html", "synesthesia-log.html"]
 MARKDOWN_DIR = ROOT / "markdown"
 OUTPUT_DIR = ROOT / "posts"
 
@@ -328,6 +333,58 @@ def build_single_html(fm: FrontMatter, images: list[tuple[str, str]]) -> str:
     return html
 
 
+def head_meta(fm: FrontMatter, url: str, description: str, image: str | None) -> str:
+    """SEO tags for a post page: description, canonical, Open Graph and Twitter."""
+    title = escape(f"{fm.title} · Zach Isn't Dead", quote=True)
+    desc = escape(description, quote=True)
+    img = image or DEFAULT_IMAGE
+    lines = [
+        f'  <meta name="description" content="{desc}">',
+        f'  <link rel="canonical" href="{url}">',
+        f'  <meta property="og:type" content="article">',
+        f'  <meta property="og:site_name" content="Zach Isn\'t Dead">',
+        f'  <meta property="og:title" content="{title}">',
+        f'  <meta property="og:description" content="{desc}">',
+        f'  <meta property="og:url" content="{url}">',
+        f'  <meta property="og:image" content="{img}">',
+        f'  <meta name="twitter:card" content="summary_large_image">',
+        f'  <meta name="twitter:image" content="{img}">',
+        f'  <meta name="author" content="Zach Gastley">',
+    ]
+    if fm.date:
+        lines.append(f'  <meta property="article:published_time" content="{fm.date}">')
+    if not fm.post_to_site:
+        # Drafts and examples still get built, but search engines should skip them.
+        lines.append('  <meta name="robots" content="noindex">')
+    return "\n".join(lines)
+
+
+def absolute_image(path: str) -> str | None:
+    if not path or path.startswith("your-image"):
+        return None
+    if path.startswith("http"):
+        return path
+    return f"{SITE_URL}/" + normalize_image_path(path).lstrip("./").replace("../", "")
+
+
+def write_sitemap(entries: list[tuple[FrontMatter, Path, str]]) -> None:
+    urls: list[tuple[str, str | None]] = [(f"{SITE_URL}/{page}", None) for page in STATIC_PAGES]
+    for fm, out_file, _summary in sorted(entries, key=lambda e: (e[0].section, e[0].date)):
+        if not fm.post_to_site:
+            continue
+        urls.append((f"{SITE_URL}/posts/{fm.section}/{out_file.name}", fm.date or None))
+    body = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for loc, lastmod in urls:
+        body.append("  <url>")
+        body.append(f"    <loc>{loc}</loc>")
+        if lastmod:
+            body.append(f"    <lastmod>{lastmod}</lastmod>")
+        body.append("  </url>")
+    body.append("</urlset>")
+    (ROOT / "sitemap.xml").write_text("\n".join(body) + "\n")
+    print(f"Wrote {ROOT / 'sitemap.xml'} ({len(urls)} URLs)")
+
+
 def standalone_page(section: str) -> bool:
     """A section whose sections/<name>.html is a full page gets its own URL."""
     section_file = ROOT / "sections" / f"{section}.html"
@@ -377,6 +434,14 @@ def build_post(
     out_dir = OUTPUT_DIR / fm.section
     out_dir.mkdir(parents=True, exist_ok=True)
     out_file = out_dir / f"{slugify(fm.title)}.html"
+
+    url = f"{SITE_URL}/posts/{fm.section}/{out_file.name}"
+    description = re.sub(r"<[^>]+>", "", fm.summary or extract_summary(body_lines)).strip()[:300]
+    image = absolute_image(gallery_images[0][1]) if gallery_images else None
+    if image is None:
+        poster = re.search(r'poster="([^"]+)"', content_html)
+        image = absolute_image(poster.group(1)) if poster else None
+    html = re.sub(r"(</title>)", lambda m: m.group(1) + "\n" + head_meta(fm, url, description, image), html, count=1)
     out_file.write_text(html)
     print(f"Wrote {out_file}")
     return out_file
@@ -458,6 +523,7 @@ def main() -> None:
         entries.append((fm, out_file, summary))
 
     rebuild_section_lists(entries)
+    write_sitemap(entries)
 
 
 if __name__ == "__main__":
